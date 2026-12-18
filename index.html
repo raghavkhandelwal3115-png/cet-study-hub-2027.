@@ -37,6 +37,7 @@
         <button class="nav-item" data-page="calendar"><span>▦</span> Study calendar</button>
         <button class="nav-item" data-page="checkins"><span>◷</span> Daily check-ins</button>
         <button class="nav-item" data-page="doubts"><span>✳</span> Doubt corner</button>
+        <button class="nav-item" data-page="questions"><span>★</span> Important questions</button>
         <button class="nav-item" data-page="leaderboard"><span>↗</span> Leaderboard</button>
       </nav>
       <div class="sidebar-bottom"><div class="sync-indicator"><i></i><span id="syncStatus">Connecting…</span></div><button id="logoutBtn" class="nav-item logout"><span>⇥</span> Log out</button></div>
@@ -113,6 +114,41 @@
         <div class="page-intro"><div><h2>Doubt corner</h2><p class="muted">Ask a question. Someone in the group might know the trick.</p></div></div>
         <article class="panel form-panel"><form id="doubtForm"><label class="field-label" for="doubtText">Your question or doubt</label><textarea id="doubtText" rows="3" maxlength="1200" placeholder="Describe the question, concept or topic you're stuck on…" required></textarea><div class="form-end"><span class="muted tiny">Keep it clear so others can help.</span><button class="btn primary" type="submit">Post doubt</button></div></form></article>
         <article class="panel"><div class="panel-head"><div><h3>Questions from the group</h3><p>Discuss and solve together.</p></div></div><div id="doubtList" class="list-container"></div></article>
+      </section>
+
+      <section id="page-questions" class="page">
+        <div class="page-intro"><div><h2>Important questions</h2><p class="muted">A shared, topic-wise question bank built by the group.</p></div></div>
+        <article class="panel form-panel">
+          <div class="panel-head"><div><h3 id="questionFormTitle">Contribute a question</h3><p>Add a useful CET question for everyone to practise.</p></div></div>
+          <form id="questionForm" class="question-form">
+            <div class="question-form-grid">
+              <div><label class="field-label" for="questionSubject">Section</label><select id="questionSubject" required><option>Quantitative Aptitude</option><option>Logical Reasoning</option><option>Verbal Ability &amp; Reading Comprehension</option></select></div>
+              <div><label class="field-label" for="questionTopic">Topic</label><select id="questionTopic" required></select></div>
+              <div><label class="field-label" for="questionDifficulty">Difficulty</label><select id="questionDifficulty" required><option>Easy</option><option selected>Moderate</option><option>Difficult</option></select></div>
+            </div>
+            <label class="field-label" for="questionPrompt">Question</label><textarea id="questionPrompt" rows="3" maxlength="1200" placeholder="Type the question clearly…" required></textarea>
+            <div class="question-options-grid">
+              <div><label class="field-label" for="questionOption0">Option A</label><input id="questionOption0" maxlength="300" required placeholder="Option A" /></div>
+              <div><label class="field-label" for="questionOption1">Option B</label><input id="questionOption1" maxlength="300" required placeholder="Option B" /></div>
+              <div><label class="field-label" for="questionOption2">Option C</label><input id="questionOption2" maxlength="300" required placeholder="Option C" /></div>
+              <div><label class="field-label" for="questionOption3">Option D</label><input id="questionOption3" maxlength="300" required placeholder="Option D" /></div>
+            </div>
+            <div class="question-form-grid">
+              <div><label class="field-label" for="questionAnswer">Correct answer</label><select id="questionAnswer" required><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div>
+              <div class="question-explanation"><label class="field-label" for="questionExplanation">Explanation / solution</label><textarea id="questionExplanation" rows="2" maxlength="1600" placeholder="Explain the answer (optional)"></textarea></div>
+            </div>
+            <div class="form-end"><span class="muted tiny">Please check the answer before submitting.</span><div class="question-form-actions"><button id="cancelQuestionEdit" class="btn secondary hidden" type="button">Cancel edit</button><button id="questionSubmit" class="btn primary" type="submit">＋ Add question</button></div></div>
+          </form>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><h3>Community question bank</h3><p>Choose a section and topic, then try the questions.</p></div><span id="questionCount" class="soft-pill">0 questions</span></div>
+          <div class="question-filters">
+            <div><label class="field-label" for="questionFilterSubject">Section</label><select id="questionFilterSubject"><option value="all">All sections</option><option>Quantitative Aptitude</option><option>Logical Reasoning</option><option>Verbal Ability &amp; Reading Comprehension</option></select></div>
+            <div><label class="field-label" for="questionFilterTopic">Topic</label><select id="questionFilterTopic"><option value="all">All topics</option></select></div>
+            <div><label class="field-label" for="questionFilterDifficulty">Difficulty</label><select id="questionFilterDifficulty"><option value="all">All levels</option><option>Easy</option><option>Moderate</option><option>Difficult</option></select></div>
+          </div>
+          <div id="questionList" class="question-list"><div class="empty-state">Loading questions…</div></div>
+        </article>
       </section>
 
       <section id="page-leaderboard" class="page">
