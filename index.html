@@ -34,6 +34,7 @@
       <nav class="nav-list">
         <button class="nav-item active" data-page="overview"><span>▦</span> Overview</button>
         <button class="nav-item" data-page="targets"><span>☑</span> Daily targets</button>
+        <button class="nav-item" data-page="calendar"><span>▦</span> Study calendar</button>
         <button class="nav-item" data-page="checkins"><span>◷</span> Daily check-ins</button>
         <button class="nav-item" data-page="doubts"><span>✳</span> Doubt corner</button>
         <button class="nav-item" data-page="leaderboard"><span>↗</span> Leaderboard</button>
@@ -69,6 +70,31 @@
           <div class="form-action"><button class="btn primary" type="submit">＋ Add target</button></div>
         </form></article>
         <article class="panel"><div class="panel-head"><div><h3>Group study plan</h3><p>All members' targets for the selected date.</p></div><input id="targetFilterDate" class="date-filter" type="date" /></div><div id="targetList" class="list-container"></div></article>
+      </section>
+
+      <section id="page-calendar" class="page">
+        <div class="page-intro"><div><h2>My study calendar</h2><p class="muted">Your calendar marks each date when you saved a daily check-in.</p></div></div>
+        <article class="panel calendar-panel">
+          <div class="calendar-toolbar">
+            <div class="calendar-month-controls">
+              <button id="calendarPrev" class="calendar-nav-btn" type="button" aria-label="Previous month">‹</button>
+              <h3 id="calendarMonthLabel">Month Year</h3>
+              <button id="calendarNext" class="calendar-nav-btn" type="button" aria-label="Next month">›</button>
+            </div>
+            <button id="calendarToday" class="text-btn" type="button">Today</button>
+          </div>
+          <div class="calendar-weekdays"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+          <div id="studyCalendarGrid" class="study-calendar-grid" aria-label="Study activity calendar"></div>
+          <div class="calendar-legend"><span><i class="legend-dot study"></i> Study day</span><span><i class="legend-dot"></i> No check-in</span></div>
+        </article>
+        <div class="calendar-summary">
+          <article class="stat-card"><div class="stat-label">Study days this month</div><div class="stat-value" id="calendarStudyDays">0</div><div class="stat-note">Dates with a saved check-in</div></article>
+          <article class="stat-card"><div class="stat-label">Study hours this month</div><div class="stat-value" id="calendarStudyHours">0h</div><div class="stat-note">Based on your check-ins</div></article>
+        </div>
+        <article class="panel calendar-detail">
+          <div class="panel-head"><div><h3 id="calendarSelectedDate">Selected date</h3><p id="calendarSelectedStatus">Choose a date to see your activity.</p></div></div>
+          <div id="calendarDayDetails" class="calendar-day-details"><div class="empty-state">Select a date on the calendar.</div></div>
+        </article>
       </section>
 
       <section id="page-checkins" class="page">
