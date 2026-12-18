@@ -117,51 +117,18 @@
       </section>
 
       <section id="page-questions" class="page">
-        <div class="page-intro"><div><h2>Important questions</h2><p class="muted">A shared, topic-wise question bank built by the group.</p></div></div>
-        <article class="panel form-panel">
-          <div class="panel-head"><div><h3 id="questionFormTitle">Contribute a question</h3><p>Add a useful CET question for everyone to practise.</p></div></div>
-          <form id="questionForm" class="question-form">
-            <div class="question-form-grid">
-              <div><label class="field-label" for="questionSubject">Section</label><select id="questionSubject" required><option>Quantitative Aptitude</option><option>Logical Reasoning</option><option>Verbal Ability &amp; Reading Comprehension</option></select></div>
-              <div><label class="field-label" for="questionTopic">Topic</label><select id="questionTopic" required></select></div>
-              <div><label class="field-label" for="questionDifficulty">Difficulty</label><select id="questionDifficulty" required><option>Easy</option><option selected>Moderate</option><option>Difficult</option></select></div>
-            </div>
-            <label class="field-label" for="questionPrompt">Question</label><textarea id="questionPrompt" rows="3" maxlength="1200" placeholder="Type the question clearly…" required></textarea>
-            <div class="question-options-grid">
-              <div><label class="field-label" for="questionOption0">Option A</label><input id="questionOption0" maxlength="300" required placeholder="Option A" /></div>
-              <div><label class="field-label" for="questionOption1">Option B</label><input id="questionOption1" maxlength="300" required placeholder="Option B" /></div>
-              <div><label class="field-label" for="questionOption2">Option C</label><input id="questionOption2" maxlength="300" required placeholder="Option C" /></div>
-              <div><label class="field-label" for="questionOption3">Option D</label><input id="questionOption3" maxlength="300" required placeholder="Option D" /></div>
-            </div>
-            <div class="question-form-grid">
-              <div><label class="field-label" for="questionAnswer">Correct answer</label><select id="questionAnswer" required><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div>
-              <div class="question-explanation"><label class="field-label" for="questionExplanation">Explanation / solution</label><textarea id="questionExplanation" rows="2" maxlength="1600" placeholder="Explain the answer (optional)"></textarea></div>
-            </div>
-            <div class="form-end"><span class="muted tiny">Please check the answer before submitting.</span><div class="question-form-actions"><button id="cancelQuestionEdit" class="btn secondary hidden" type="button">Cancel edit</button><button id="questionSubmit" class="btn primary" type="submit">＋ Add question</button></div></div>
-          </form>
-        </article>
-        <article class="panel bulk-question-panel">
-          <div class="panel-head"><div><h3>Bulk upload questions</h3><p>Paste several MCQs together instead of filling the form one by one.</p></div><span class="soft-pill">Up to 50 at a time</span></div>
-          <div class="question-form-grid">
-            <div><label class="field-label" for="bulkQuestionSubject">Section</label><select id="bulkQuestionSubject"><option>Quantitative Aptitude</option><option>Logical Reasoning</option><option>Verbal Ability &amp; Reading Comprehension</option></select></div>
-            <div><label class="field-label" for="bulkQuestionTopic">Topic</label><select id="bulkQuestionTopic"></select></div>
-            <div><label class="field-label" for="bulkQuestionDifficulty">Difficulty</label><select id="bulkQuestionDifficulty"><option>Easy</option><option selected>Moderate</option><option>Difficult</option></select></div>
-          </div>
-          <label class="field-label" for="bulkQuestionText">Paste questions (one question per line)</label>
-          <textarea id="bulkQuestionText" rows="7" spellcheck="false" placeholder="Question text | Option A | Option B | Option C | Option D | Correct letter (A/B/C/D) | Explanation (optional)"></textarea>
-          <p class="muted tiny">Separate each field with a vertical bar ( | ). Explanation is optional. Do not use | inside the question or options.</p>
-          <div class="form-end bulk-actions"><span id="bulkQuestionStatus" class="muted tiny">No questions previewed yet.</span><div><button id="bulkQuestionPreview" class="btn secondary" type="button">Preview questions</button> <button id="bulkQuestionUpload" class="btn primary" type="button" disabled>Upload all</button></div></div>
-          <div id="bulkQuestionPreviewList" class="bulk-preview-list"></div>
-        </article>
-        <article class="panel">
-          <div class="panel-head"><div><h3>Community question bank</h3><p>Choose a section and topic, then try the questions.</p></div><span id="questionCount" class="soft-pill">0 questions</span></div>
-          <div class="question-filters">
-            <div><label class="field-label" for="questionFilterSubject">Section</label><select id="questionFilterSubject"><option value="all">All sections</option><option>Quantitative Aptitude</option><option>Logical Reasoning</option><option>Verbal Ability &amp; Reading Comprehension</option></select></div>
-            <div><label class="field-label" for="questionFilterTopic">Topic</label><select id="questionFilterTopic"><option value="all">All topics</option></select></div>
-            <div><label class="field-label" for="questionFilterDifficulty">Difficulty</label><select id="questionFilterDifficulty"><option value="all">All levels</option><option>Easy</option><option>Moderate</option><option>Difficult</option></select></div>
-          </div>
-          <div id="questionList" class="question-list"><div class="empty-state">Loading questions…</div></div>
-        </article>
+        <div class="page-intro"><div><h2>Important questions</h2><p class="muted">Browse questions shared by the CET Study Hub community.</p></div></div>
+        <div id="questionHome" class="question-home-grid">
+          <button class="question-section-tile" data-question-section="Quantitative Aptitude"><span class="question-tile-icon">∑</span><strong>Quantitative Aptitude</strong><small>View questions</small></button>
+          <button class="question-section-tile" data-question-section="Logical Reasoning"><span class="question-tile-icon">◇</span><strong>Logical Reasoning</strong><small>View questions</small></button>
+          <button class="question-section-tile" data-question-section="Verbal Ability & Reading Comprehension"><span class="question-tile-icon">Aa</span><strong>Verbal Ability &amp; Reading Comprehension</strong><small>View questions</small></button>
+          <button class="question-section-tile upload-tile" data-question-upload><span class="question-tile-icon">＋</span><strong>Upload Questions</strong><small>Add a question</small></button>
+        </div>
+        <div id="questionBrowser" class="hidden">
+          <div class="question-browser-head"><button class="btn secondary" type="button" data-question-home>← All sections</button><h3 id="questionBrowserTitle">Quantitative Aptitude</h3><span id="questionPosition" class="soft-pill">Question 0 of 0</span></div>
+          <article class="panel question-reader"><div class="question-reader-top"><strong id="questionNumber">Q1</strong><span id="questionUploader" class="muted tiny"></span></div><div id="questionReaderText" class="question-reader-text">No questions in this section yet.</div><div class="question-reader-actions"><button class="btn secondary" id="questionPrevious" type="button">← Previous</button><button class="btn primary" id="questionNext" type="button">Next question →</button></div><div class="question-jump-row"><label for="questionJump">Jump to question</label><select id="questionJump"></select><div id="questionOwnerActions"></div></div></article>
+        </div>
+        <div id="questionUploaderPanel" class="hidden"><div class="question-browser-head"><button class="btn secondary" type="button" data-question-home>← All sections</button><h3>Upload a question</h3></div><article class="panel"><form id="simpleQuestionForm"><label class="field-label" for="simpleQuestionSubject">Section</label><select id="simpleQuestionSubject" required><option>Quantitative Aptitude</option><option>Logical Reasoning</option><option>Verbal Ability &amp; Reading Comprehension</option></select><label class="field-label" for="simpleQuestionText">Question</label><textarea id="simpleQuestionText" rows="9" maxlength="10000" placeholder="Type or paste your question here…" required></textarea><div class="form-end"><span class="muted tiny">Your nickname will appear as the uploader.</span><button class="btn primary" type="submit">Save question</button></div></form></article></div>
       </section>
 
       <section id="page-leaderboard" class="page">
